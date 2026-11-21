@@ -104,6 +104,9 @@ services:
       - airflow-data:/data/airflow
       - state:/data/state
     depends_on:
+      # Init suspends Druid ingestion. Finish it before Airflow can resume
+      # supervisors for a run, otherwise init can suspend an active pipeline.
+      init: {condition: service_completed_successfully}
       namenode: {condition: service_healthy}
       kafka: {condition: service_healthy}
       seatunnel: {condition: service_healthy}

@@ -87,6 +87,9 @@ docker compose logs -f init      # wait for "Init complete"
 
 On first start, `init` creates the Kafka topics, the Iceberg tables and the Druid
 supervisors (left suspended). On later starts it only re-suspends the supervisors.
+Airflow waits for `init` to complete successfully before starting, so startup
+cannot suspend Druid ingestion after a pipeline has resumed it. The API waits
+for Airflow to become healthy before accepting dashboard requests.
 
 ### First-time data load (once)
 
